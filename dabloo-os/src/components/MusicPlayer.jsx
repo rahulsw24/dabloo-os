@@ -15,7 +15,10 @@ const MusicPlayer = ({ autoStart }) => {
     useEffect(() => {
         if (autoStart && audioRef.current) {
             const audio = audioRef.current;
+
+            // Start at absolute zero
             audio.volume = 0;
+
             const playPromise = audio.play();
 
             if (playPromise !== undefined) {
@@ -23,10 +26,10 @@ const MusicPlayer = ({ autoStart }) => {
                     .then(() => {
                         setIsPlaying(true);
                         setLoadError(false);
+                        // Fade in to 40% volume over 3 seconds
                         fadeAudioIn(audio, 0.4, 3000);
 
-                        // --- AUTO-MINIMIZE LOGIC ---
-                        // Stays expanded for 5 seconds, then collapses
+                        // Auto-collapse after 5 seconds
                         setTimeout(() => {
                             setIsMinimized(true);
                         }, 5000);
@@ -39,19 +42,28 @@ const MusicPlayer = ({ autoStart }) => {
         }
     }, [autoStart]);
 
+    // FIXED: Volume Fade Logic with Clamping
     const fadeAudioIn = (audio, targetVolume, duration) => {
         const startTime = performance.now();
+
         const animate = (currentTime) => {
             const elapsed = currentTime - startTime;
             const progress = Math.min(elapsed / duration, 1);
-            audio.volume = progress * targetVolume;
-            if (progress < 1) requestAnimationFrame(animate);
+
+            // --- THE FIX: Clamp value between 0 and 1 to prevent IndexSizeError ---
+            const calculatedVolume = progress * targetVolume;
+            audio.volume = Math.min(Math.max(calculatedVolume, 0), 1);
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            }
         };
+
         requestAnimationFrame(animate);
     };
 
     const togglePlay = (e) => {
-        e.stopPropagation(); // Prevents maximizing when clicking the internal play button
+        e.stopPropagation();
         if (!audioRef.current) return;
         if (isPlaying) audioRef.current.pause();
         else audioRef.current.play();
@@ -69,7 +81,6 @@ const MusicPlayer = ({ autoStart }) => {
 
             <AnimatePresence mode="wait">
                 {isMinimized ? (
-                    // --- MINIMIZED STATE (The Floating Orb) ---
                     <motion.button
                         key="minimized"
                         initial={{ scale: 0, rotate: -180 }}
@@ -92,7 +103,6 @@ const MusicPlayer = ({ autoStart }) => {
                         )}
                     </motion.button>
                 ) : (
-                    // --- EXPANDED STATE (The Full Widget) ---
                     <motion.div
                         key="expanded"
                         initial={{ opacity: 0, x: -50, scale: 0.9 }}

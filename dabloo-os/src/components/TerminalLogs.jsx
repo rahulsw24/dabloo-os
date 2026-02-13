@@ -69,7 +69,7 @@ const TerminalLogs = ({ onComplete }) => {
                     <div className="text-red-400">
                         <p className="animate-pulse font-bold tracking-tighter uppercase">!!! ALERT: LOVEY_DOVEY OVERLOAD !!!</p>
                         <p className="mt-2 text-slate-500 italic">"I'd walk a thousand miles just to hold your hand..."</p>
-                        <p className="mt-4 text-white font-bold tracking-widest uppercase text-[9px]">Type you favorite reaction:</p>
+                        <p className="mt-4 text-white font-bold tracking-widest uppercase text-[9px]">Type your favorite reaction:</p>
                     </div>
                 )}
                 {stage === 'audit' && (
@@ -98,7 +98,7 @@ const TerminalLogs = ({ onComplete }) => {
                 )}
                 {stage === 'commit' && (
                     <div className="text-yellow-400">
-                        <p className="text-green-400 mb-4">{`> Restoration Complete. Acknowledge the cheese:`}</p>
+                        <p className="text-green-400 mb-4">{`> Restoration Complete. Acknowledge my Cheesiness to proceed ;)`}</p>
                         <div className="bg-black/40 p-4 rounded-xl border border-slate-800 text-pink-500 font-bold italic text-center text-[10px] select-none">git commit -m "I Love Your Cheesiness"</div>
                     </div>
                 )}

@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, Sparkles, ShieldCheck, PenTool, X, Check } from 'lucide-react';
+import { Heart, ShieldCheck, PenTool, X, Check } from 'lucide-react';
 import Confetti from 'react-confetti';
 
 export default function ValentineSection() {
@@ -14,7 +14,6 @@ export default function ValentineSection() {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    // The playful "Runaway No" logic
     const handleNoHover = () => {
         const randomX = Math.random() * 200 - 100;
         const randomY = Math.random() * 200 - 100;
@@ -51,9 +50,10 @@ export default function ValentineSection() {
                             <Heart size={40} className="text-pink-600 fill-pink-600" />
                         </motion.div>
 
+                        {/* Updated Heading per your request */}
                         <h2 className="text-5xl font-black text-slate-900 tracking-tighter mb-8">
-                            Kernel Upgrade Required:<br />
-                            <span className="text-pink-600">Be My Valentine?</span>
+                            Upgrade Required:<br />
+                            <span className="text-pink-600">Will You Be My Valentine?</span>
                         </h2>
 
                         <div className="flex flex-wrap items-center justify-center gap-6 relative">
